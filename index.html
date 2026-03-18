@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shyam Goals · FY 2025–26</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink: #0e0e0e;
+  --ink2: #3a3a3a;
+  --muted: #888;
+  --faint: #c8c8c8;
+  --line: #e8e6e0;
+  --bg: #ffffff;
+  --white: #ffffff;
+  --accent: #1a1a1a;
+  --blue: #1d4ed8;
+  --green: #15803d;
+  --amber: #b45309;
+  --red: #b91c1c;
+  --purple: #6d28d9;
+  --teal: #0f766e;
+
+  --font-display: 'Instrument Serif', Georgia, serif;
+  --font-body: 'DM Sans', sans-serif;
+  --font-mono: 'DM Mono', monospace;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-body);
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.6;
+  font-size: 15px;
+}
+
+/* ─── NAV ─── */
+.nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  background: rgba(255,255,255,.95);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--line);
+  padding: 0 48px;
+  height: 52px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.nav-brand { font-family: var(--font-mono); font-size: 12px; color: var(--muted); letter-spacing: .08em; }
+.nav-goals { display: flex; gap: 6px; }
+.nav-goal {
+  font-size: 11px; font-weight: 500; color: var(--muted);
+  background: none; border: 1px solid var(--line);
+  border-radius: 20px; padding: 3px 10px; cursor: pointer;
+  text-decoration: none; transition: all .15s;
+}
+.nav-goal:hover { background: var(--ink); color: #fff; border-color: var(--ink); }
+
+/* ─── COVER ─── */
+.cover {
+  min-height: 100vh;
+  background: var(--ink);
+  color: #fff;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  position: relative;
+  overflow: hidden;
+  padding-top: 52px;
+}
+.cover-noise {
+  position: absolute; inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events: none;
+}
+.cover-left {
+  padding: 80px 64px;
+  display: flex; flex-direction: column; justify-content: flex-end;
+  position: relative; z-index: 1;
+}
+.cover-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 11px; letter-spacing: .14em; text-transform: uppercase;
+  color: #666; margin-bottom: 32px;
+}
+.cover-title {
+  font-family: var(--font-display);
+  font-size: 96px; line-height: .92; letter-spacing: -2px;
+  margin-bottom: 24px;
+}
+.cover-title em { font-style: italic; color: #888; }
+.cover-sub { font-size: 15px; color: #555; margin-bottom: 48px; font-weight: 300; }
+.cover-chips { display: flex; gap: 8px; flex-wrap: wrap; }
+.cover-chip {
+  font-size: 11px; color: #555; background: #1a1a1a;
+  border: 1px solid #2a2a2a; border-radius: 20px; padding: 5px 13px;
+  font-family: var(--font-mono); letter-spacing: .04em;
+}
+.cover-right {
+  border-left: 1px solid #1e1e1e;
+  display: flex; flex-direction: column;
+  position: relative; z-index: 1;
+}
+.cover-stat-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  height: 100%;
+}
+.cover-stat {
+  padding: 40px;
+  border-bottom: 1px solid #1e1e1e;
+  border-right: 1px solid #1e1e1e;
+  display: flex; flex-direction: column; justify-content: flex-end;
+}
+.cover-stat:nth-child(even) { border-right: none; }
+.cs-val {
+  font-family: var(--font-display); font-size: 52px; line-height: 1;
+  margin-bottom: 8px; letter-spacing: -1px;
+}
+.cs-val.gr { color: #4ade80; }
+.cs-val.bl { color: #60a5fa; }
+.cs-val.am { color: #fbbf24; }
+.cs-val.vi { color: #a78bfa; }
+.cs-label { font-size: 12px; color: #555; line-height: 1.4; }
+
+/* ─── GOAL PAGE ─── */
+.goal {
+  max-width: 900px; margin: 0 auto;
+  padding: 88px 48px 72px;
+  border-bottom: 1px solid var(--line);
+}
+.goal-header { margin-bottom: 48px; }
+.goal-eyebrow {
+  display: flex; align-items: center; gap: 12px; margin-bottom: 20px;
+}
+.goal-num {
+  font-family: var(--font-mono); font-size: 11px;
+  color: var(--muted); letter-spacing: .18em;
+}
+.badge {
+  font-size: 10px; font-weight: 600; letter-spacing: .06em;
+  padding: 3px 11px; border-radius: 20px;
+  font-family: var(--font-mono);
+}
+.b-dark { background: var(--ink); color: #fff; }
+.b-blue { background: #dbeafe; color: #1e40af; }
+.b-green { background: #dcfce7; color: #15803d; }
+.b-amber { background: #fef3c7; color: #92400e; }
+.b-violet { background: #ede9fe; color: #5b21b6; }
+.b-teal { background: #ccfbf1; color: #0f766e; }
+
+.goal-title {
+  font-family: var(--font-display);
+  font-size: 48px; line-height: 1.05; letter-spacing: -.5px;
+  margin-bottom: 14px;
+}
+.goal-desc {
+  font-size: 15px; color: var(--ink2); line-height: 1.75;
+  max-width: 580px; font-weight: 300;
+}
+
+/* ─── RULE ─── */
+.rule {
+  height: 1px; background: var(--line);
+  margin: 40px 0 32px;
+}
+
+/* ─── SECTION LABEL ─── */
+.slabel {
+  font-family: var(--font-mono); font-size: 10px;
+  letter-spacing: .18em; text-transform: uppercase;
+  color: var(--faint); font-weight: 500;
+  margin: 32px 0 14px;
+}
+
+/* ─── STAT TILES ─── */
+.stats { display: grid; gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; margin-bottom: 40px; }
+.s4 { grid-template-columns: repeat(4,1fr); }
+.s3 { grid-template-columns: repeat(3,1fr); }
+.s2 { grid-template-columns: repeat(2,1fr); }
+.stat { background: var(--white); padding: 24px 22px 20px; }
+.sv { font-family: var(--font-display); font-size: 42px; line-height: 1; letter-spacing: -1px; margin-bottom: 10px; }
+.sv.bl { color: var(--blue); }
+.sv.gr { color: var(--green); }
+.sv.am { color: var(--amber); }
+.sv.re { color: var(--red); }
+.sv.vi { color: var(--purple); }
+.sv.te { color: var(--teal); }
+.sl { font-size: 12px; font-weight: 600; color: var(--ink); margin-bottom: 2px; }
+.ss { font-size: 11px; color: var(--muted); }
+
+/* ─── BULLETS ─── */
+.blist { margin-bottom: 32px; }
+.bi {
+  display: flex; gap: 16px;
+  padding: 14px 0; border-bottom: 1px solid var(--line);
+  font-size: 14px; line-height: 1.7; color: var(--ink2);
+  align-items: flex-start;
+}
+.bi:last-child { border-bottom: none; }
+.bi-num {
+  font-family: var(--font-mono); font-size: 10px;
+  color: var(--faint); margin-top: 4px; flex-shrink: 0;
+  width: 20px;
+}
+.bi b { color: var(--ink); font-weight: 600; }
+
+/* ─── TAGS ─── */
+.tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0 32px; }
+.tag {
+  background: var(--bg); border: 1px solid var(--line);
+  border-radius: 20px; font-size: 11px; font-weight: 500;
+  padding: 4px 12px; color: var(--ink2);
+  font-family: var(--font-mono); letter-spacing: .02em;
+}
+
+/* ─── CARDS ─── */
+.cards { display: grid; gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; margin-bottom: 32px; }
+.c2 { grid-template-columns: 1fr 1fr; }
+.c3 { grid-template-columns: 1fr 1fr 1fr; }
+.card { background: var(--white); padding: 22px 24px; }
+.card h4 { font-size: 13px; font-weight: 600; margin-bottom: 6px; color: var(--ink); }
+.card p { font-size: 13px; color: var(--ink2); line-height: 1.6; }
+.card a { display: inline-flex; align-items: center; gap: 4px; margin-top: 10px; font-size: 11px; color: var(--blue); text-decoration: none; font-family: var(--font-mono); font-weight: 500; }
+.card a:hover { text-decoration: underline; }
+
+/* ─── LINKS ─── */
+.links { display: flex; flex-wrap: wrap; gap: 7px; margin: 12px 0 24px; }
+.lc {
+  font-size: 11px; font-weight: 500; color: var(--blue);
+  background: #eff6ff; border: 1px solid #bfdbfe;
+  border-radius: 7px; padding: 5px 11px; text-decoration: none;
+  font-family: var(--font-mono);
+}
+.lc:hover { background: #dbeafe; }
+
+/* ─── CALLOUT ─── */
+.callout {
+  border-left: 2px solid var(--amber);
+  background: #fffbeb;
+  border-radius: 0 10px 10px 0;
+  padding: 14px 18px;
+  font-size: 13px; color: #78350f;
+  margin: 28px 0 0; line-height: 1.6;
+}
+.clbl {
+  font-family: var(--font-mono); font-size: 9px;
+  text-transform: uppercase; letter-spacing: .14em;
+  font-weight: 600; color: var(--amber); margin-bottom: 5px;
+}
+.callout.note { border-left-color: #6366f1; background: #eef2ff; color: #3730a3; }
+.callout.note .clbl { color: #4f46e5; }
+
+/* ─── IMAGE SLOTS ─── */
+.img-row { display: grid; gap: 12px; margin: 24px 0; }
+.img2 { grid-template-columns: 1fr 1fr; }
+.img4 { grid-template-columns: repeat(4,1fr); }
+.img-frame {
+  border: 1px solid var(--line); border-radius: 10px;
+  overflow: hidden; background: #f0efe9;
+  aspect-ratio: 16/10; display: flex; align-items: center; justify-content: center;
+  position: relative;
+}
+.img-frame img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+.img-label {
+  position: absolute; bottom: 8px; left: 8px;
+  font-family: var(--font-mono); font-size: 9px; color: #fff;
+  background: rgba(0,0,0,.5); padding: 3px 8px; border-radius: 4px;
+  letter-spacing: .06em;
+}
+.img-slot {
+  border: 1px dashed var(--faint); border-radius: 10px;
+  aspect-ratio: 16/10; display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  font-size: 12px; color: var(--faint); background: var(--bg);
+}
+.img-slot span { font-size: 10px; color: #d0d0d0; margin-top: 4px; }
+
+/* ─── NPS ─── */
+.nps-track { height: 8px; border-radius: 6px; overflow: hidden; display: flex; margin: 10px 0 5px; }
+.nd { background: #fca5a5; }
+.np { background: #e5e7eb; }
+.ng { background: #86efac; }
+.nps-leg { display: flex; justify-content: space-between; font-size: 10px; color: var(--muted); margin-bottom: 24px; font-family: var(--font-mono); }
+
+/* ─── QUOTES ─── */
+.quotes { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; margin: 20px 0; }
+.q { background: var(--white); padding: 20px 22px; }
+.qs { font-family: var(--font-display); font-size: 28px; margin-bottom: 8px; line-height: 1; }
+.qs.pos { color: var(--green); }
+.qs.neg { color: var(--red); }
+.qt { font-size: 13px; color: var(--ink2); font-style: italic; line-height: 1.55; }
+.qb { font-size: 11px; color: var(--muted); margin-top: 8px; font-family: var(--font-mono); }
+
+/* ─── CLARITY TABLE ─── */
+.ctable { border: 1px solid var(--line); border-radius: 12px; overflow: hidden; margin: 20px 0; }
+.chead { font-family: var(--font-mono); font-size: 10px; font-weight: 600; padding: 12px 18px 10px; border-bottom: 1px solid var(--line); color: var(--ink); letter-spacing: .06em; background: var(--white); }
+.crow { display: flex; justify-content: space-between; align-items: center; padding: 10px 18px; border-bottom: 1px solid #f5f4f0; font-size: 13px; color: var(--ink2); background: var(--white); }
+.crow:last-child { border-bottom: none; }
+.cbadge { font-size: 10px; font-weight: 700; padding: 3px 10px; border-radius: 20px; font-family: var(--font-mono); }
+.cr { background: #fee2e2; color: #b91c1c; }
+.ca { background: #fef3c7; color: #b45309; }
+.cg { background: #dcfce7; color: #15803d; }
+
+/* ─── VOICERX BARS ─── */
+.vbar { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+.vbar-lbl { font-size: 12px; color: var(--ink2); width: 170px; flex-shrink: 0; font-family: var(--font-mono); font-size: 11px; }
+.vbar-track { flex: 1; height: 6px; background: var(--line); border-radius: 3px; overflow: hidden; }
+.vbar-fill { height: 100%; border-radius: 3px; background: var(--purple); }
+.vbar-val { font-size: 11px; color: var(--muted); width: 44px; text-align: right; font-family: var(--font-mono); }
+
+/* ─── FOOTER ─── */
+.footer {
+  max-width: 900px; margin: 0 auto;
+  padding: 32px 48px;
+  display: flex; justify-content: space-between; align-items: center;
+  font-family: var(--font-mono); font-size: 11px; color: var(--faint);
+}
+.footer-line { width: 40px; height: 1px; background: var(--faint); }
+
+/* ─── ANIMATIONS ─── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.cover-title { animation: fadeUp .8s ease both; }
+.cover-sub { animation: fadeUp .8s .1s ease both; }
+.cover-chips { animation: fadeUp .8s .2s ease both; }
+
+@media (max-width: 768px) {
+  .cover { grid-template-columns: 1fr; }
+  .cover-right { display: none; }
+  .cover-title { font-size: 56px; }
+  .s4, .s3 { grid-template-columns: repeat(2,1fr); }
+  .c2, .c3, .quotes, .img2, .img4 { grid-template-columns: 1fr; }
+  .goal { padding: 56px 24px 48px; }
+  .goal-title { font-size: 32px; }
+  .nav { padding: 0 20px; }
+  .nav-goals { display: none; }
+  .cover-left { padding: 48px 28px; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <span class="nav-brand">Shyam · FY 2025–26</span>
+</nav>
+
+<!-- COVER -->
+<section class="cover" style="grid-template-columns:1fr">
+  <div class="cover-noise"></div>
+  <div class="cover-left" style="justify-content:center;padding:80px">
+    <div class="cover-eyebrow">FY 2025–26</div>
+    <h1 class="cover-title">Shyam<br><em>Goals</em></h1>
+    <p class="cover-sub">Product Designer — TatvaPractice</p>
+    <div class="cover-chips">
+      <span class="cover-chip">TatvaPractice</span>
+      <span class="cover-chip">Mar 2025 – Mar 2026</span>
+      <span class="cover-chip">7 Goals</span>
+      <span class="cover-chip">Tatvacare</span>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══ GOAL 1 ══ -->
+<section class="goal" id="g1">
+  <div class="goal-header">
+    <div class="goal-eyebrow">
+      <span class="goal-num">Goal 01</span>
+      <span class="badge b-dark">Primary</span>
+    </div>
+    <h2 class="goal-title">Co-Own Product Success<br>Through Design Contribution</h2>
+    <p class="goal-desc">Drive measurable business outcomes by designing and shipping critical features across TatvaPractice — from conversion-critical surfaces like sign-up and monetization, to high-complexity clinical modules.</p>
+  </div>
+
+  <div class="slabel">Platform health — MoEngage · Jan–Mar 2026</div>
+  <div class="stats s3">
+    <div class="stat"><div class="sv gr">28,038</div><div class="sl">MAU (Mar 2026)</div><div class="ss">↑10.7% since Jan 1</div></div>
+    <div class="stat"><div class="sv bl">2,830</div><div class="sl">Peak DAU</div><div class="ss">Mar 16, 2026</div></div>
+    <div class="stat"><div class="sv am">↓26.3%</div><div class="sl">Dormant users</div><div class="ss">13,315 re-activated</div></div>
+  </div>
+
+  <div class="slabel">Business impact</div>
+  <div class="stats s4">
+    <div class="stat"><div class="sv gr">+20%</div><div class="sl">Sign-up conversion</div><div class="ss">After TP onboarding redesign</div></div>
+    <div class="stat"><div class="sv bl">↓35%</div><div class="sl">Funnel drop-off</div><div class="ss">Sign-up & onboarding</div></div>
+    <div class="stat"><div class="sv vi">+40%</div><div class="sl">VoiceRx adoption</div><div class="ss">First 3 months post-launch</div></div>
+    <div class="stat"><div class="sv am">+28%</div><div class="sl">Quality leads</div><div class="ss">After AI Formulary Engine launch</div></div>
+  </div>
+
+  <div class="slabel">Features shipped</div>
+  <div class="stats s3" style="margin-bottom:16px">
+    <div class="stat"><div class="sv gr">20+</div><div class="sl">Major features</div><div class="ss">End-to-end designed & shipped</div></div>
+    <div class="stat"><div class="sv bl">45+</div><div class="sl">Smaller features & fixes</div><div class="ss">Continuous improvements</div></div>
+    <div class="stat"><div class="sv am">6+</div><div class="sl">In pipeline</div><div class="ss">Designed, pending release</div></div>
+  </div>
+  <div class="tags">
+    <span class="tag">IPD Workflows — Zydus</span><span class="tag">TP Mobile</span>
+    <span class="tag">SnapRx</span><span class="tag">VoiceRx</span>
+    <span class="tag">Ophthal Module</span><span class="tag">TabRx</span>
+    <span class="tag">Receptionist Agent</span><span class="tag">Appointment Agent</span>
+    <span class="tag">TP Sign-up & Onboarding</span><span class="tag">TP Monetization</span>
+    <span class="tag">Bulk SMS</span><span class="tag">Dr. Agent</span>
+    <span class="tag">AI Formulary Engine</span><span class="tag">& many more</span>
+  </div>
+
+  <div class="rule"></div>
+  <div class="blist">
+    <div class="bi"><span class="bi-num">01</span><span>Contributed to the success of multiple TatvaPractice modules — collaborating closely with product and engineering teams during planning, design iterations, and development cycles to ensure solutions were practical and aligned with product goals.</span></div>
+    <div class="bi"><span class="bi-num">02</span><span>Played an active role in shaping feature usability by iterating designs based on implementation feedback, real usage scenarios, and continuous stakeholder input.</span></div>
+    <div class="bi"><span class="bi-num">03</span><span>Managed design for the TatvaPractice ecosystem end-to-end — delivering both large modules and continuous smaller improvements that enhanced usability and workflow efficiency for doctors and clinic staff.</span></div>
+  </div>
+
+</section>
+
+
+<!-- ══ GOAL 2 ══ -->
+<section class="goal" id="g2">
+  <div class="goal-header">
+    <div class="goal-eyebrow">
+      <span class="goal-num">Goal 02</span>
+      <span class="badge b-blue">UX Process</span>
+    </div>
+    <h2 class="goal-title">Drive User Experience Excellence<br>Through Structured UX Practices</h2>
+    <p class="goal-desc">Apply rigorous UX process — research, flows, prototypes — across every key feature, with real doctor feedback closing the loop on every major release.</p>
+  </div>
+
+  <div class="slabel">Key UX artifacts</div>
+  <!-- CHANGE 1: All three cards in a single row (c3) -->
+  <div class="cards c3">
+    <div class="card">
+      <h4>IPD — Zydus Hospital journey maps</h4>
+      <p>End-to-end patient journey from admission to discharge. Multi-role workflow diagrams covering doctors, nurses, and admin staff.</p>
+      <a href="https://www.figma.com/design/CVV2sgaUv1eKNMMFU7VmUV/IPD-2.0--Wireframe-?node-id=3052-16102" target="_blank">↗ IPD Wireframe file</a>
+    </div>
+    <div class="card">
+      <h4>IPD discharge summary — logic tree</h4>
+      <p>Synthetic-data-based discharge summary generator on Vercel validating IPD documentation logic — a live AI-powered proof of concept.</p>
+      <a href="https://v0-zydus-hospital-guide.vercel.app/" target="_blank">↗ Zydus Hospital Guide (live)</a>
+    </div>
+    <div class="card">
+      <h4>TabRx — AI interaction prototype</h4>
+      <p>Built the TabRx prescription conversation flow in Google AI Studio as a functional prototype before hi-fi design began.</p>
+      <a href="https://aistudio.google.com/apps/c99ab431-63a4-465f-9ada-c78ba0d0f5e9?showAssistant=true" target="_blank">↗ TabRx AI prototype (live)</a>
+    </div>
+  </div>
+
+  <div class="rule"></div>
+  <div class="blist">
+    <div class="bi"><span class="bi-num">01</span><span>Created clear <b>user journeys, workflow diagrams, and interaction flows</b> to align product and engineering on complex multi-role clinical processes.</span></div>
+    <div class="bi"><span class="bi-num">02</span><span>Used <b>synthetic data and live Vercel prototypes</b> to bridge UX documentation and engineering validation — enabling faster, higher-confidence build decisions.</span></div>
+    <div class="bi"><span class="bi-num">03</span><span>Maintained consistent UX process across both large system modules (IPD, TP Mobile) and <b>incremental feature improvements</b> throughout the year.</span></div>
+  </div>
+</section>
+
+
+<!-- ══ GOAL 3 ══ -->
+<section class="goal" id="g3">
+  <div class="goal-header">
+    <div class="goal-eyebrow">
+      <span class="goal-num">Goal 03</span>
+      <span class="badge b-green">Design System</span>
+    </div>
+    <h2 class="goal-title">Elevate Visual Design Quality<br>and System Consistency</h2>
+    <p class="goal-desc">Deliver consistent, pixel-perfect UI across TatvaPractice and build a scalable npm-importable React component library — so design system standards extend directly into production code.</p>
+  </div>
+
+  <div class="stats s3">
+    <div class="stat"><div class="sv" style="font-size:22px;letter-spacing:0">Brand<br>Story</div><div class="sl">TatvaPractice identity</div><div class="ss">Foundation before any component is built</div></div>
+    <div class="stat">
+      <div style="font-size:18px;font-weight:700;color:var(--blue);line-height:1.2;margin-bottom:6px;font-family:var(--font-body)">Component-first design</div>
+      <div class="sl" style="margin-bottom:4px">Started with IPD</div>
+      <div class="ss">Now spanning every specialty & module across TatvaPractice</div>
+    </div>
+    <div class="stat"><div class="sv gr">↓20%</div><div class="sl">Design delivery time</div><div class="ss">Via React npm component library</div></div>
+  </div>
+
+  <div class="blist">
+    <div class="bi"><span class="bi-num">01</span><span>The first step was establishing the <b>TatvaPractice brand story</b> — a foundational document defining the product's visual language, tone, and identity. Before a single component is built, every design decision is now evaluated against this brand story, ensuring the product feels coherent as it scales.</span></div>
+    <div class="bi"><span class="bi-num">02</span><span>Component-building started with <b>IPD (Zydus)</b> — the most complex module on the platform. Designing components here first forced the system to be robust enough to handle multi-role clinical workflows, dense data tables, and multi-step forms. What was built for IPD became the foundation that every subsequent module — TP Mobile, SnapRx, VoiceRx, Ophthal, Agentic — could directly reuse.</span></div>
+    <div class="bi"><span class="bi-num">03</span><span>This component-first approach has now evolved into a <b>React-based component library that is npm importable</b> — structured as atoms, molecules, and organisms, aligned with the React architecture. Developers pull components directly into production without re-implementing UI from scratch for every feature.</span></div>
+    <div class="bi"><span class="bi-num">04</span><span>The impact is measurable: reusable components have <b>reduced design delivery time by ~20%</b> and significantly improved implementation quality. Developers spend less time interpreting specs and more time building — because the components already carry the right states, edge cases, and interaction patterns.</span></div>
+    <div class="bi"><span class="bi-num">05</span><span>Worked directly with engineering on component specs, interaction states, and edge cases across all major releases — reducing implementation back-and-forth and <b>raising the overall bar of production UI quality</b> across TatvaPractice.</span></div>
+  </div>
+
+  <div class="slabel">References</div>
+  <div class="links">
+    <a class="lc" href="https://v0-branding-ui-update.vercel.app/" target="_blank">↗ Brand story (live)</a>
+    <a class="lc" href="#" target="_blank">↗ React Component Library</a>
+  </div>
+</section>
+
+
+<!-- ══ GOAL 4 ══ -->
+<section class="goal" id="g4">
+  <div class="goal-header">
+    <div class="goal-eyebrow">
+      <span class="goal-num">Goal 04</span>
+      <span class="badge b-amber">Quality</span>
+    </div>
+    <h2 class="goal-title">Maintain Design Quality<br>Through UI Testing</h2>
+    <p class="goal-desc">Test every major feature in staging before release — documenting visual and interaction bugs, resolving them with engineering, and using live behavioral data to validate quality post-launch.</p>
+  </div>
+
+  <div class="tags" style="margin-top:0">
+    <span class="tag">IPD Workflows</span><span class="tag">VoiceRx</span>
+    <span class="tag">Ophthal Module</span><span class="tag">TP Mobile</span>
+    <span class="tag">SnapRx</span><span class="tag">Appointment Agent</span>
+    <span class="tag">Receptionist Agent</span><span class="tag">TP Sign-up</span>
+    <span class="tag">Bulk SMS</span><span class="tag">TP Monetization</span>
+    <span class="tag">TabRx</span><span class="tag">& all other releases</span>
+  </div>
+
+  <div class="slabel">Clarity signals — post-launch quality indicators</div>
+  <div class="ctable">
+    <div class="chead">Microsoft Clarity · TatvaPractice Prod · Mar 2025–Mar 2026</div>
+    <div class="crow"><span>Dead clicks — non-interactive elements appearing clickable</span><span class="cbadge cr">23.0% of sessions</span></div>
+    <div class="crow"><span>Quick back clicks — users immediately leaving a page</span><span class="cbadge ca">9.69% of sessions</span></div>
+    <div class="crow"><span>Rage clicks — repeated frustrated interactions</span><span class="cbadge ca">0.88% · Jira tickets raised</span></div>
+    <div class="crow"><span>LCP performance (target &lt; 2.5s)</span><span class="cbadge cr">8.43s — flagged for eng</span></div>
+    <div class="crow"><span>Average scroll depth</span><span class="cbadge cg">99.4% — healthy</span></div>
+  </div>
+
+  <div class="blist">
+    <div class="bi"><span class="bi-num">01</span><span>All bugs documented as <b>Jira tickets with Figma spec references</b> — designer owns verification and marks done only after validating the fix in staging.</span></div>
+    <div class="bi"><span class="bi-num">02</span><span>Ran <b>war room sessions with developers</b> before critical releases — resolving last-mile visual and interaction issues before day-one launches.</span></div>
+    <div class="bi"><span class="bi-num">03</span><span>Used Clarity post-launch to retroactively flag implementation gaps — dead click patterns traced to specific UI components and raised for redesign.</span></div>
+  </div>
+
+  <div class="slabel">Figma & Jira references</div>
+  <div class="links">
+    <a class="lc" href="https://www.figma.com/design/0TrA43B5bY0g0qFrbEaBUd/TP-Monetization-Model?node-id=1537-15444" target="_blank">↗ TP Monetization — UI Test</a>
+    <a class="lc" href="https://www.figma.com/design/6Ncy27Aqf28ELdwtWKo1ud/TP-mobile?node-id=1215-26527" target="_blank">↗ TP Mobile — UI Test</a>
+    <a class="lc" href="https://www.figma.com/design/mGnCLNZhjs3b7BKXSLj3e0/Snap-Rx?node-id=1237-2851" target="_blank">↗ SnapRx — UI Test</a>
+    <a class="lc" href="https://www.figma.com/design/y18rt7VTLFfjN4wFBmXh2v/Appointment-Agent?node-id=2203-6880" target="_blank">↗ Appointment Agent — UI Test</a>
+    <a class="lc" href="https://tatvacare.atlassian.net/browse/DP-3848" target="_blank">↗ DP-3848</a>
+    <a class="lc" href="https://tatvacare.atlassian.net/browse/TP-1451" target="_blank">↗ TP-1451</a>
+    <a class="lc" href="https://tatvacare.atlassian.net/browse/TP-1081" target="_blank">↗ TP-1081</a>
+    <a class="lc" href="https://tatvacare.atlassian.net/browse/DP-2301" target="_blank">↗ DP-2301</a>
+  </div>
+</section>
+
+
+<!-- ══ GOAL 5 ══ -->
+<section class="goal" id="g5">
+  <div class="goal-header">
+    <div class="goal-eyebrow">
+      <span class="goal-num">Goal 05</span>
+      <span class="badge b-violet">Interaction Design</span>
+    </div>
+    <h2 class="goal-title">Enhance Product Delight Through<br>Motion & Interaction Design</h2>
+    <p class="goal-desc">Own the motion and interaction layer across TatvaPractice — making clinical interfaces feel responsive and human without adding cognitive load for doctors mid-consultation.</p>
+  </div>
+
+  <div class="cards c2">
+    <div class="card">
+      <h4>VoiceRx — Siri-style audio visualizer</h4>
+      <p>Gradient animation communicates live listening state without disrupting consultation. Built as a functional v0 demo before engineering handoff.</p>
+      <a href="https://v0.app/chat/siristyleaudiovisualizer-y2NSZL1qC8D" target="_blank">↗ Live v0 prototype</a>
+    </div>
+    <div class="card">
+      <h4>Receptionist Agent — AI state animations</h4>
+      <p>Designed listening, processing, and responding states for the AI receptionist — making agentic behavior legible and trustworthy for clinic staff.</p>
+      <a href="https://www.figma.com/design/y18rt7VTLFfjN4wFBmXh2v/Appointment-Agent?node-id=3099-7638&t=L6N1t3hcx6P3q2gM-1" target="_blank">↗ Appointment Agent — AI States</a>
+    </div>
+    <div class="card">
+      <h4>Animated coach marks</h4>
+      <p>Introduced across key features to improve discoverability — reducing support calls when new functionality launches. Coach marks designed for context-specific moments like chip reordering in prescription flows.</p>
+      <a href="https://www.figma.com/design/Zu2lugjCWmZGDFqX3J6PVD/TP-Feature-Enhancement?node-id=57-2844" target="_blank">↗ Coach marks Figma</a>
+    </div>
+    <!-- CHANGE 3: Renamed from "VoiceRx digitization" to "Rx digitization" -->
+    <div class="card">
+      <h4>Rx digitization — AI loading state management</h4>
+      <p>Designed and managed distinct AI loading states during prescription digitization — idle, listening, processing, and complete. Each state communicates clearly to the doctor without disrupting clinical flow, turning an opaque AI process into a trustworthy and legible experience.</p>
+      <a href="https://www.figma.com/design/AhsI40Z4KXI2GnwffThbtV/TP-2.0--Agent-1-?node-id=856-37685&t=F6zUbfRtBMZDXqtA-1" target="_blank">↗ Loading Animation — Figma</a>
+    </div>
+  </div>
+
+  <div class="blist">
+    <div class="bi"><span class="bi-num">01</span><span>Enhanced product branding through <b>custom banners, visual patterns, and thematic visuals</b> (Diwali, Christmas) — building a more humanised product experience for doctors.</span></div>
+    <div class="bi"><span class="bi-num">02</span><span>Used <b>interactive v0 and Figma prototypes</b> to align engineering and PM on dynamic behavior before implementation — reducing motion-related misinterpretations at handoff.</span></div>
+  </div>
+</section>
+
+
+<!-- ══ GOAL 6 ══ -->
+<section class="goal" id="g6">
+  <div class="goal-header">
+    <div class="goal-eyebrow">
+      <span class="goal-num">Goal 06</span>
+      <span class="badge b-dark">Innovation</span>
+    </div>
+    <h2 class="goal-title">Foster Innovation Through<br>Strategic Idea Exploration</h2>
+    <p class="goal-desc">Propose and prototype ideas aligned with clinical user needs and business goals — and explore new tools to accelerate design-to-production velocity across the team.</p>
+  </div>
+
+  <div class="stats s3">
+    <div class="stat"><div class="sv gr">3+</div><div class="sl">Ideas shipped to production</div><div class="ss">Proposed, validated, built</div></div>
+    <div class="stat"><div class="sv bl" style="font-size:22px;letter-spacing:0">React npm</div><div class="sl">Component library</div><div class="ss">Importable · dev-ready · in progress</div></div>
+    <div class="stat"><div class="sv vi" style="font-size:22px;letter-spacing:0">AI-first</div><div class="sl">Design workflow</div><div class="ss">v0 · Cursor · Codex · Claude</div></div>
+  </div>
+
+  <div class="cards c2">
+    <div class="card">
+      <h4>IPD discharge summary — synthetic data flowchart</h4>
+      <p>Designed a structured flowchart mapping how AI-powered discharge summaries should be generated — covering data inputs, logic paths, and clinical documentation requirements. A conceptual blueprint for engineering to build from.</p>
+    </div>
+    <div class="card">
+      <h4>Dr. Agent — contextual clinical AI <span style="font-size:10px;background:#fef3c7;color:#92400e;padding:2px 8px;border-radius:20px;font-family:'DM Mono',monospace;font-weight:600;margin-left:4px">IN PROGRESS</span></h4>
+      <p>Identified and designed an in-consultation AI assistance concept — a novel interaction pattern for contextual product intelligence inside clinical workflows.</p>
+    </div>
+    <div class="card">
+      <h4>AI-assisted design workflow</h4>
+      <p>Integrated Cursor, v0, and AI Studio into design and prototyping — reducing time-to-prototype for new interaction concepts and accelerating alignment with engineering.</p>
+    </div>
+    <div class="card">
+      <h4>React component library (npm)</h4>
+      <p>Initiated a structured importable library — so developers can build consistent UI independently without referencing Figma for every implementation detail.</p>
+    </div>
+  </div>
+
+  <div class="callout note">
+    <div class="clbl">Note</div>
+    Ideas that didn't reach production are tracked alongside those that did — genuine experimentation, not just safe proposals.
+  </div>
+</section>
+
+
+<!-- ══ GOAL 7 ══ -->
+<section class="goal" id="g7">
+  <div class="goal-header">
+    <div class="goal-eyebrow">
+      <span class="goal-num">Goal 07</span>
+      <span class="badge b-teal">Customer Feedback</span>
+    </div>
+    <h2 class="goal-title">Champion the Voice of the Customer<br>(CSAT & DSAT Ownership)</h2>
+    <p class="goal-desc">Formalize design ownership of CSAT and DSAT insights — ensuring doctor feedback from TatvaPractice users directly informs design improvements and product decisions each cycle.</p>
+  </div>
+
+  <div class="slabel">NPS snapshot — August 2025</div>
+  <div class="stats s4">
+    <div class="stat"><div class="sv">50+</div><div class="sl">Responses collected</div><div class="ss">Aug 25 wave · Beamer</div></div>
+    <div class="stat"><div class="sv gr">38%</div><div class="sl">Promoters (9–10)</div><div class="ss">17 respondents</div></div>
+    <div class="stat"><div class="sv am">20%</div><div class="sl">Passives (7–8)</div><div class="ss">9 respondents</div></div>
+    <div class="stat"><div class="sv re">−4</div><div class="sl">NPS score</div><div class="ss">Avg: 6.0 / 10</div></div>
+  </div>
+
+  <div class="nps-track">
+    <div class="nd" style="width:42%"></div>
+    <div class="np" style="width:20%"></div>
+    <div class="ng" style="width:38%"></div>
+  </div>
+  <div class="nps-leg">
+    <span>Detractors 42%</span>
+    <span>Passives 20%</span>
+    <span>Promoters 38%</span>
+  </div>
+  <div class="links" style="margin-bottom:28px">
+    <a class="lc" href="https://docs.google.com/spreadsheets/d/NPS_Feedbacks.xlsx" target="_blank">↗ NPS Feedbacks (Excel)</a>
+    <a class="lc" href="https://docs.google.com/spreadsheets/d/Beamer_Inbox_Conversations.csv" target="_blank">↗ Beamer inbox conversations</a>
+  </div>
+
+  <div class="slabel">VoiceRx adoption by specialty (SmartSync)</div>
+  <div class="stats s3" style="margin-bottom:20px">
+    <div class="stat"><div class="sv vi">11,238</div><div class="sl">Total VoiceRx uses</div><div class="ss">Across all specialties</div></div>
+    <div class="stat"><div class="sv bl">2,129</div><div class="sl">Top specialty</div><div class="ss">Paediatrics — 18.9%</div></div>
+    <div class="stat"><div class="sv gr">24</div><div class="sl">Specialties using VoiceRx</div><div class="ss">Broad cross-specialty adoption</div></div>
+  </div>
+
+  <div id="voiceBars" style="background:var(--white);border:1px solid var(--line);border-radius:12px;padding:20px 22px;margin-bottom:20px"></div>
+
+  <div class="rule"></div>
+  <div class="blist">
+    <div class="bi"><span class="bi-num">01</span><span>Regularly reviewed CSAT and DSAT data to identify usability friction — translating Clarity behavioral signals and NPS insights into <b>actionable Jira improvements</b> across multiple features.</span></div>
+    <div class="bi"><span class="bi-num">02</span><span>Incorporated doctor feedback into continuous design iterations — ensuring product decisions are consistently grounded in real clinical usage patterns and user sentiment.</span></div>
+  </div>
+</section>
+
+
+<!-- FOOTER -->
+<footer class="footer">
+  <span>Shyam · FY 2025–26</span>
+  <div class="footer-line"></div>
+  <span>Product Designer — TatvaPractice</span>
+</footer>
+
+<script>
+// VoiceRx bars
+const vdata = [
+  ['Paediatrics', 2129], ['Internal Medicine', 1632],
+  ['General/Family Physician', 1538], ['Cardiology', 1133],
+  ['Others', 1131], ['Orthopaedics', 1095],
+  ['Gynaecology', 781], ['General Practice', 738],
+  ['Homeopathy', 566], ['E.N.T.', 495]
+];
+const vmax = 2129;
+const vdiv = document.getElementById('voiceBars');
+vdiv.innerHTML = '<div style="font-family:\'DM Mono\',monospace;font-size:10px;color:#aaa;letter-spacing:.12em;text-transform:uppercase;margin-bottom:14px">Prescriptions created via VoiceRx — top 10 specialties</div>' +
+  vdata.map(([name, val]) => {
+    const pct = Math.round(val / vmax * 100);
+    return `<div class="vbar">
+      <div class="vbar-lbl">${name}</div>
+      <div class="vbar-track"><div class="vbar-fill" style="width:${pct}%"></div></div>
+      <div class="vbar-val">${val.toLocaleString()} Rx</div>
+    </div>`;
+  }).join('');
+
+// Scroll-triggered fade-in
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.style.opacity = '1';
+      e.target.style.transform = 'translateY(0)';
+    }
+  });
+}, { threshold: 0.08 });
+
+document.querySelectorAll('.goal').forEach(el => {
+  el.style.cssText += 'opacity:0;transform:translateY(24px);transition:opacity .6s ease,transform .6s ease';
+  observer.observe(el);
+});
+</script>
+</body>
+</html>
